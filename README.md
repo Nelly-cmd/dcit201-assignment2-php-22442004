@@ -43,3 +43,16 @@ Parent of ElectronicItem: Product
  Explanations: 
  $this->name vs $this->sku: $name is protected in Product, so subclasses like ElectronicItem and SmartPhone can access it directly. $sku is private, so it is visible only inside Product itself.
 Why getSku() failed to override: getSku() is marked final in Product, which stops subclasses from redefining it and guarantees a product's SKU cannot be altered by inheritance.
+
+### Question 3 (Polymorphism)
+--- Checkout Summary (GHS 200.00 each) ---
+Amount: GHS 200.00 | Method: Mobile Money (MTN - 0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card (**** 4242) | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+Caught invalid MoMo number: Phone number must be 10 digits starting with 0.
+How checkout() gives different results: checkout() type-hints the PaymentMethod interface, not any concrete class. At runtime, PHP uses polymorphism (dynamic dispatch) to call the getName() and getFee() implementation belonging to whichever object was passed in.
+Adding a new payment type (e.g., gift voucher): You only need to add a new class (like GiftVoucher implements PaymentMethod) that implements getName() and getFee(). You do not need to change PaymentMethod.php or the checkout() function at all.
