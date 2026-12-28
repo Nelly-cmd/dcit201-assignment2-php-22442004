@@ -1,0 +1,30 @@
+<?php
+// Name: Nelson Amoako Yeboah | Student ID: 22442004 | Question: Q2
+declare(strict_types=1);
+
+require_once __DIR__ . '/Product.php';
+
+class FoodItem extends Product
+{
+    private string $expiryDate;
+
+    public function __construct(string $name, float $price, string $sku, string $expiryDate)
+    {
+        parent::__construct($name, $price, $sku);
+        $this->expiryDate = $expiryDate;
+    }
+
+    public function isExpired(string $today): bool
+    {
+        return $this->expiryDate < $today;
+    }
+
+    public function getSummary(): string
+    {
+        return parent::getSummary() . " | Expires: " . $this->expiryDate;
+    }
+    public function getSku(): string
+{
+    return 'FAKE-SKU';
+}
+}
